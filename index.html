@@ -67,7 +67,7 @@
   .cartoes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .cartao { background: var(--painel); border: 1px solid var(--linha); border-radius: 16px; padding: 20px 22px; }
   .cartao h3 { margin: 0 0 8px; color: #fff; font-size: 19px; }
-  .cartao p, .cartao ul { margin: 0; color: var(--texto); }
+  .cartao p, .cartao ul { margin: 0 0 8px; color: var(--texto); }
   .cartao ul { padding-left: 20px; }
   details { background: var(--painel); border: 1px solid var(--linha); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
   summary { cursor: pointer; font-weight: 600; color: #fff; }
@@ -138,7 +138,7 @@
     <div class="num">3</div>
     <div>
       <h3>Escolha os amigos e os emotes</h3>
-      <p>Escreva o canal de cada amigo e clique em <b>Adicionar</b>. Em <b>Emotes</b>, clique nos que quiser mandar. Pronto: é só deixar o Farmador aberto, que ele faz o resto e abre sozinho quando você liga o PC.</p>
+      <p>Escreva o canal de cada amigo <b>que autorizou</b> e clique em <b>Adicionar</b>. Em <b>Emotes</b>, clique nos que quiser mandar. Pronto: é só deixar o Farmador aberto, que ele faz o resto e abre sozinho quando você liga o PC.</p>
       <div class="lado">
         <img class="print app" src="img/farmador-logado.png" alt="Farmador com a conta da Kick conectada" loading="lazy">
         <img class="print app" src="img/farmador-emotes.png" alt="Grade de emotes do Farmador" loading="lazy">
@@ -158,8 +158,9 @@
       </ul>
     </div>
     <div class="cartao">
-      <h3>⚠️ Use com moderação</h3>
-      <p>Ele manda emotes pela <b>sua</b> conta. Use em canais de amigos que não se importam, com um intervalo tranquilo (o mínimo é 15 minutos). Se alguém considerar spam, quem responde é a sua conta.</p>
+      <h3>⚠️ Só com autorização do streamer</h3>
+      <p>Use o Farmador <b>apenas nas lives de amigos que autorizaram</b> que ele mande emotes no chat deles. <b>Pergunte antes</b> de adicionar um canal.</p>
+      <p>Ele manda pela <b>sua</b> conta: em canais de quem não autorizou, isso é spam e pode render banimento no chat ou na Kick. Mesmo com autorização, use um intervalo tranquilo (o mínimo é 15 minutos).</p>
     </div>
   </div>
 </section>
