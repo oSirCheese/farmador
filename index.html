@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farmador · emotes da Kick no chat dos amigos</title>
+<meta name="description" content="Programa grátis para Windows que manda emotes da Kick no chat dos amigos quando eles abrem a live.">
+<link rel="icon" href="img/queijo.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://osircheese.github.io/farmador/">
+<meta property="og:title" content="Farmador · emotes da Kick no chat dos amigos">
+<meta property="og:description" content="Programa grátis para Windows: manda emotes da Kick no chat dos amigos quando eles abrem a live. Instala em 3 minutos.">
+<meta property="og:image" content="https://osircheese.github.io/farmador/img/capa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://osircheese.github.io/farmador/img/capa.png">
+<style>
+  :root {
+    --fundo: #1b1b1b; --painel: #242424; --cartao: #2f2f2f; --linha: #3d3d3d;
+    --texto: #e6e6e6; --apagado: #a0a0a0; --ouro: #ffbf00; --ouro-escuro: #cc9900; --kick: #53fc18;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fundo); color: var(--texto); font: 17px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif; }
+  a { color: var(--ouro); }
+  .largura { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+  header { padding: 48px 20px 40px; display: grid; grid-template-columns: 1fr 340px; gap: 36px; align-items: center; }
+  header .texto { text-align: center; }
+  header .app { width: 100%; border-radius: 16px; border: 1px solid var(--linha); box-shadow: 0 12px 40px rgba(0,0,0,.5); }
+  .so-pc { display: none; background: var(--painel); border: 1px solid var(--linha); border-left: 4px solid var(--ouro); border-radius: 14px; padding: 16px 18px; text-align: left; }
+  .so-pc b.t { display: block; color: #fff; font-size: 19px; margin-bottom: 6px; }
+  .copiar { margin-top: 10px; background: var(--ouro); color: #000; border: 0; border-radius: 12px; font: inherit; font-weight: 700; padding: 10px 18px; cursor: pointer; }
+  body.celular .so-pc { display: block; }
+  body.celular .baixar, body.celular .letrinha { display: none; }
+  .marca { display: inline-flex; align-items: center; gap: 12px; font-size: 40px; font-weight: 700; color: #fff; }
+  .marca img { width: 56px; height: 56px; image-rendering: pixelated; }
+  .k { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--kick); color: #000; font-weight: 900; font-size: 22px; }
+  header p.sub { font-size: 21px; color: var(--texto); max-width: 620px; margin: 14px auto 26px; }
+  .emotes { display: block; margin: 0 auto 30px; max-width: 100%; height: 44px; }
+  .baixar { display: inline-flex; align-items: center; gap: 10px; background: var(--ouro); color: #000; text-decoration: none;
+            font-weight: 700; font-size: 22px; padding: 18px 34px; border-radius: 16px; box-shadow: 0 6px 24px rgba(255,191,0,.25); }
+  .baixar:hover { background: var(--ouro-escuro); }
+  .letrinha { color: var(--apagado); font-size: 14px; margin-top: 12px; }
+
+  section { padding: 34px 0; border-top: 1px solid #2a2a2a; }
+  h2 { font-size: 26px; color: #fff; margin: 0 0 18px; }
+  .passo { display: grid; grid-template-columns: 46px 1fr; gap: 16px; margin: 0 0 34px; }
+  .num { width: 46px; height: 46px; border-radius: 50%; background: var(--ouro); color: #000; font-weight: 800; font-size: 22px; display: grid; place-items: center; }
+  .passo h3 { margin: 6px 0 6px; font-size: 20px; color: #fff; }
+  .passo p { margin: 0 0 10px; }
+  .print { display: block; max-width: 100%; border-radius: 14px; border: 1px solid var(--linha); margin-top: 8px; }
+  .print.app { max-width: 340px; }
+  .lado { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
+
+  .retido { background: var(--painel); border: 1px solid var(--linha); border-left: 4px solid var(--ouro); border-radius: 12px; padding: 14px 18px; margin: 6px 0 16px; }
+  .retido-titulo { font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .retido p { margin: 6px 0; }
+  .balao-download { background: #f3f3f3; color: #1b1b1b; border-radius: 10px; padding: 12px 14px; margin: 10px 0; max-width: 460px; font-size: 15px; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+  .balao-download .arq { font-weight: 700; }
+  .balao-download .msg { color: #8a5a00; margin: 4px 0 10px; }
+  .balao-download .botoes { display: flex; gap: 8px; justify-content: flex-end; }
+  .b-falso { border: 1px solid #c8c8c8; border-radius: 6px; padding: 4px 12px; background: #fff; }
+  .b-falso.destaque { border: 2px solid #e5352f; font-weight: 700; }
+  .letrinha-esq { color: var(--apagado); font-size: 14px; }
+  .cartoes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .cartao { background: var(--painel); border: 1px solid var(--linha); border-radius: 16px; padding: 20px 22px; }
+  .cartao h3 { margin: 0 0 8px; color: #fff; font-size: 19px; }
+  .cartao p, .cartao ul { margin: 0; color: var(--texto); }
+  .cartao ul { padding-left: 20px; }
+  details { background: var(--painel); border: 1px solid var(--linha); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; color: #fff; }
+  details p { margin: 10px 0 0; }
+  footer { text-align: center; color: var(--apagado); font-size: 14px; padding: 30px 0 50px; border-top: 1px solid #2a2a2a; }
+  @media (max-width: 640px) {
+    header { grid-template-columns: 1fr; padding-top: 36px; }
+    header .app { max-width: 300px; margin: 0 auto; display: block; }
+    .marca { font-size: 32px; } header p.sub { font-size: 18px; }
+    .cartoes { grid-template-columns: 1fr; }
+    .baixar { font-size: 19px; padding: 16px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="largura">
+  <div class="texto">
+  <div class="marca"><img src="img/queijo.png" alt=""> Farmador <span class="k">K</span></div>
+  <p class="sub">Quando um amigo abre a live na Kick, o Farmador manda de vez em quando um emote no chat dele, pela sua conta.</p>
+  <img class="emotes" src="img/emotes.png" alt="Emotes da Kick: KEKW, PogU, Clap, catKISS e outros">
+  <a class="baixar" href="https://github.com/oSirCheese/farmador-de-pontos-releases/releases/latest/download/instalar-farmador.exe">⬇ Baixar o Farmador</a>
+  <div class="letrinha">Grátis · Windows 10 e 11 · instala em uns 3 minutos</div>
+  <div class="so-pc">
+    <b class="t">💻 Abra este link no computador</b>
+    O Farmador é um programa para <b>PC com Windows</b>. Não funciona no celular. Abra esta página no computador para baixar.
+    <br><button class="copiar" type="button">Copiar o link</button>
+  </div>
+  </div>
+  <img class="app" src="img/farmador-topo.png" alt="O Farmador aberto, com a conta da Kick conectada">
+</header>
+
+<section class="largura">
+  <h2>Como instalar</h2>
+
+  <div class="passo">
+    <div class="num">1</div>
+    <div>
+      <h3>Abra o instalador</h3>
+      <p>Clique no botão amarelo lá em cima. Quando terminar de baixar, clique no arquivo <b>instalar-farmador.exe</b> que aparece no canto do navegador.</p>
+      <div class="retido">
+        <div class="retido-titulo">O navegador segurou o arquivo? É normal.</div>
+        <p>Com programas novos, o navegador às vezes não deixa abrir de primeira e mostra uma mensagem como:</p>
+        <div class="balao-download">
+          <div class="arq">📦 instalar-farmador.exe</div>
+          <div class="msg">⚠️ "não é baixado com frequência" · "foi retido" · "arquivo suspeito"</div>
+          <div class="botoes"><span class="b-falso">Excluir</span><span class="b-falso destaque">… Manter</span></div>
+        </div>
+        <p><b>No Edge:</b> passe o mouse em cima do arquivo, clique nos <b>três pontinhos (…)</b> → <b>Manter</b>. Se abrir outra janela, clique em <b>Mostrar mais</b> → <b>Manter mesmo assim</b>.</p>
+        <p><b>No Chrome:</b> clique no arquivo na lista de downloads → <b>Baixar arquivo suspeito</b> (ou <b>Manter</b>).</p>
+        <p class="letrinha-esq">Isso acontece porque o Farmador é um programa pequeno e novo, que ainda não é conhecido pelo navegador. Não quer dizer que tem vírus.</p>
+      </div>
+      <p>Se aparecer a tela azul <b>"O Windows protegeu o computador"</b>, é normal com programas pequenos: clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>. Aí é só clicar em <b>Instalar</b>.</p>
+      <img class="print" src="img/aviso-windows.png" alt="Aviso do Windows: Mais informações, depois Executar assim mesmo" loading="lazy">
+    </div>
+  </div>
+
+  <div class="passo">
+    <div class="num">2</div>
+    <div>
+      <h3>Entre com a sua conta da Kick</h3>
+      <p>No Farmador, clique em <b>Entrar com a Kick</b>. Abre o site da Kick: clique em <b>Allow Access</b> (Permitir). Não precisa criar nada nem copiar código.</p>
+      <img class="print" src="img/permitir.png" alt="Tela da Kick: Farmador wants to access your Kick Account, botão Allow Access" loading="lazy">
+    </div>
+  </div>
+
+  <div class="passo">
+    <div class="num">3</div>
+    <div>
+      <h3>Escolha os amigos e os emotes</h3>
+      <p>Escreva o canal de cada amigo e clique em <b>Adicionar</b>. Em <b>Emotes</b>, clique nos que quiser mandar. Pronto: é só deixar o Farmador aberto, que ele faz o resto e abre sozinho quando você liga o PC.</p>
+      <div class="lado">
+        <img class="print app" src="img/farmador-logado.png" alt="Farmador com a conta da Kick conectada" loading="lazy">
+        <img class="print app" src="img/farmador-emotes.png" alt="Grade de emotes do Farmador" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="largura">
+  <div class="cartoes">
+    <div class="cartao">
+      <h3>🔒 Seus dados</h3>
+      <ul>
+        <li>O Farmador não guarda nem envia seus dados para ninguém.</li>
+        <li>O acesso à sua conta fica só no seu computador.</li>
+        <li>Para tirar o acesso: na Kick, <b>Configurações → Connections</b> → remova o Farmador.</li>
+      </ul>
+    </div>
+    <div class="cartao">
+      <h3>⚠️ Use com moderação</h3>
+      <p>Ele manda emotes pela <b>sua</b> conta. Use em canais de amigos que não se importam, com um intervalo tranquilo (o mínimo é 15 minutos). Se alguém considerar spam, quem responde é a sua conta.</p>
+    </div>
+  </div>
+</section>
+
+<section class="largura">
+  <h2>Dúvidas</h2>
+  <details><summary>O Farmador não manda nada</summary><p>Confira se o <b>Automático</b> está ligado (amarelo), se tem pelo menos um emote marcado, se o amigo está ao vivo e se a caixinha dele está marcada.</p></details>
+  <details><summary>Ele se atualiza sozinho?</summary><p>Sim. Quando sai versão nova, ele baixa e se instala sozinho, sem você fazer nada.</p></details>
+  <details><summary>Fechei o Farmador, e agora?</summary><p>Clique no atalho <b>Farmador</b> da Área de Trabalho ou do menu Iniciar. Ele também abre sozinho quando você liga o PC.</p></details>
+  <details><summary>Como desinstalar?</summary><p>Configurações do Windows → <b>Aplicativos</b> → procure <b>Farmador</b> → <b>Desinstalar</b>.</p></details>
+  <p>Quer o passo a passo com mais detalhes? <a href="https://github.com/oSirCheese/farmador-de-pontos-releases#readme">Veja o guia completo</a>.</p>
+</section>
+
+<footer>Feito por oSirCheese 🧀 · não é afiliado à Kick</footer>
+
+<script>
+  // Celular ou tablet: o Farmador é só para Windows, então troca o botão de baixar por um aviso.
+  var ua = navigator.userAgent || "";
+  var celular = /Android|iPhone|iPad|iPod|Mobile|Silk|Kindle|Opera Mini/i.test(ua) ||
+                (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (celular) document.body.classList.add("celular");
+  document.querySelector(".copiar").addEventListener("click", function () {
+    var b = this, url = "https://osircheese.github.io/farmador/";
+    var feito = function () { b.textContent = "Link copiado ✓"; };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(feito, function () { prompt("Copie o link:", url); });
+    else prompt("Copie o link:", url);
+  });
+</script>
+</body>
+</html>
